@@ -1,0 +1,46 @@
+{
+  "projecten": [
+    {
+      "titel": "Project 1",
+      "samenvatting": "De nieuwste projecten komen weldra online.",
+      "afbeelding": "assets/images/placeholder.png",
+      "alt": "Afbeelding van project 1",
+      "link": "project.html"
+    },
+    {
+      "titel": "Project 2",
+      "samenvatting": "De nieuwste projecten komen weldra online.",
+      "afbeelding": "assets/images/placeholder.png",
+      "alt": "Afbeelding van project 2",
+      "link": "#"
+    },
+    {
+      "titel": "Project 3",
+      "samenvatting": "De nieuwste projecten komen weldra online.",
+      "afbeelding": "assets/images/placeholder.png",
+      "alt": "Afbeelding van project 3",
+      "link": "#"
+    },
+    {
+      "titel": "Project 4",
+      "samenvatting": "De nieuwste projecten komen weldra online.",
+      "afbeelding": "assets/images/placeholder.png",
+      "alt": "Afbeelding van project 4",
+      "link": "#"
+    },
+    {
+      "titel": "Project 5",
+      "samenvatting": "De nieuwste projecten komen weldra online.",
+      "afbeelding": "assets/images/placeholder.png",
+      "alt": "Afbeelding van project 5",
+      "link": "#"
+    },
+    {
+      "titel": "Project 6",
+      "samenvatting": "De nieuwste projecten komen weldra online.",
+      "afbeelding": "assets/images/placeholder.png",
+      "alt": "Afbeelding van project 6",
+      "link": "#"
+    }
+  ]
+}

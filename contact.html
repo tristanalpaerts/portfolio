@@ -10,6 +10,20 @@
     />
     <link rel="stylesheet" href="css/tailwind.css" />
     <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/menu.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <script
+      defer
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script defer src="js/contact-kaart.js"></script>
   </head>
   <body class="flex flex-col min-h-screen">
     <header class="p-2 flex justify-between items-center">
@@ -22,9 +36,8 @@
       <nav class="mr-4">
         <ul class="flex flex-wrap justify-between gap-6">
           <li><a href="index.html">Home</a></li>
-          <li><a href="portfolio.html">Portfolio</a></li>
-          <li><a href="project.html">Projecten</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li> <!-- hier moet nog een dropdown tabel voor de projecten -->
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
         </ul>
       </nav>
     </header>
@@ -77,45 +90,45 @@
           </h2>
           <ul>
             <li class="flex gap-4 mb-4">
-              <img
-                src="assets/images/designscherm.jpg"
-                alt="logo email"
-                width="100"
-              />
-              <p class="max-w-2xl">
-                Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-                Dolorum accusantium mollitia odio consectetur dolorem inventore
-                culpa? Voluptatem veniam quos perferendis aperiam sit! Ut cumque
-                dolorem earum commodi, quas tempore accusamus!
-              </p>
+              <svg
+                class="size-6"
+                xmlns="http://www.w3.org/2000/svg"
+                width="40"
+                height="40"
+                viewBox="0 0 24 24"
+              >
+                <title>mail</title>
+                <path
+                  fill="currentColor"
+                  d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h16q.825 0 1.413.588T22 6v12q0 .825-.587 1.413T20 20zm8-7l8-5V6l-8 5l-8-5v2z"
+                />
+              </svg>
+              <p class="max-w-2xl">tristanalpaerts@gmail.com</p>
             </li>
             <li class="flex gap-4 mb-4">
-              <img
-                src="assets/images/designscherm.jpg"
-                alt="logo GSM nummer"
-                width="100"
-              />
-              <p class="max-w-2xl">
-                Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                Distinctio ea dolor quibusdam? Sint quia est mollitia atque
-                vitae adipisci quibusdam, minus fugit tempora dignissimos
-                aliquid modi consectetur excepturi ipsam. Ex.
-              </p>
+              <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16"><title>telephone-fill</title><path fill="currentColor" fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42a18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/></svg>
+              </svg>
+              <p class="max-w-2xl">+32 482 45 56 42</p>
             </li>
             <li class="flex gap-4 mb-4">
-              <img
-                src="assets/images/designscherm.jpg"
-                alt="logo adres"
-                width="100"
-              />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="1em"
+                height="1em"
+                viewBox="0 0 24 24"
+              >
+                <title>location-filled</title>
+                <path
+                  fill="currentColor"
+                  d="M10.115 21.811c.606.5 1.238.957 1.885 1.403a27 27 0 0 0 1.885-1.403a28 28 0 0 0 2.853-2.699C18.782 16.877 21 13.637 21 10a9 9 0 1 0-18 0c0 3.637 2.218 6.876 4.262 9.112a28 28 0 0 0 2.853 2.7M12 13.25a3.25 3.25 0 1 1 0-6.5a3.25 3.25 0 0 1 0 6.5"
+                />
+              </svg>
               <p class="max-w-2xl">
-                Lorem ipsum dolor sit amet consectetur, adipisicing elit.
-                Doloremque, laudantium! Accusamus numquam architecto, rerum, at
-                delectus repellendus debitis id inventore, pariatur odit ullam
-                sequi? Cupiditate molestias maiores quam eum est!
+                België, Antwerpen, Kontich
               </p>
             </li>
           </ul>
+          <div id="kaart" class="relative z-0 mt-4 h-100 rounded-lg"></div>
         </div>
         <div>
           <h2

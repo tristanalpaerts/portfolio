@@ -10,6 +10,8 @@
     />
     <link rel="stylesheet" href="css/tailwind.css" />
     <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/menu.js"></script>
+    <script defer src="js/portfolio.js"></script>
   </head>
   <body class="flex flex-col min-h-screen">
     <header class="p-2 flex justify-between items-center">
@@ -22,8 +24,8 @@
       <nav class="mr-4">
         <ul class="flex flex-wrap justify-between gap-6">
           <li><a href="index.html">Home</a></li>
-          <li><a href="portfolio.html">Portfolio</a></li>
-          <li><a href="project.html">Projecten</a></li>
+          <li><a href="portfolio.html" aria-current="page">Portfolio</a></li>
+          <!-- hier moet nog een dropdown tabel voor de projecten -->
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
@@ -31,105 +33,30 @@
     <div class="grid 2xl:grid-cols-3">
       <main class="border m-4 p-2 2xl:col-span-2">
         <h1 class="text-4xl font-bold text-center m-2">Mijn projecten</h1>
-        <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 m-2">
-          <li class="flex gap-4 md:block p-4">
-            <img
-              class="md:mb-4"
-              src="assets/images/donkerblauw-web.jpg"
-              alt="Project 1"
-              width="150"
-            />
-            <p class="max-w-2xl">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Fugiat
-              harum laboriosam, ut, sit aspernatur asperiores sed enim ratione
-              nam dolore adipisci modi dicta quos minus deserunt dignissimos.
-              Natus ut illum beatae autem nihil. Quia, quae commodi. Ducimus
-              quas vel illum debitis, esse repudiandae alias iusto, mollitia
-              illo consectetur placeat consequuntur.
-            </p>
-          </li>
-          <li class="flex gap-4 md:block p-4">
-            <img
-              class="md:mb-4"
-              src="assets/images/blauwweb.jpg"
-              alt="Project 2"
-              width="150"
-            />
-            <p class="max-w-2xl">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Fugiat
-              harum laboriosam, ut, sit aspernatur asperiores sed enim ratione
-              nam dolore adipisci modi dicta quos minus deserunt dignissimos.
-              Natus ut illum beatae autem nihil. Quia, quae commodi. Ducimus
-              quas vel illum debitis, esse repudiandae alias iusto, mollitia
-              illo consectetur placeat consequuntur.
-            </p>
-          </li>
-          <li class="flex gap-4 md:block p-4">
-            <img
-              class="md:mb-4"
-              src="assets/images/donkerblauw-web.jpg"
-              alt="Project 3"
-              width="150"
-            />
-            <p class="max-w-2xl">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Fugiat
-              harum laboriosam, ut, sit aspernatur asperiores sed enim ratione
-              nam dolore adipisci modi dicta quos minus deserunt dignissimos.
-              Natus ut illum beatae autem nihil. Quia, quae commodi. Ducimus
-              quas vel illum debitis, esse repudiandae alias iusto, mollitia
-              illo consectetur placeat consequuntur.
-            </p>
-          </li>
-          <li class="flex gap-4 md:block p-4">
-            <img
-              class="md:mb-4"
-              src="assets/images/blauwweb.jpg"
-              alt="Project 4"
-              width="150"
-            />
-            <p class="max-w-2xl">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Fugiat
-              harum laboriosam, ut, sit aspernatur asperiores sed enim ratione
-              nam dolore adipisci modi dicta quos minus deserunt dignissimos.
-              Natus ut illum beatae autem nihil. Quia, quae commodi. Ducimus
-              quas vel illum debitis, esse repudiandae alias iusto, mollitia
-              illo consectetur placeat consequuntur.
-            </p>
-          </li>
-          <li class="flex gap-4 md:block p-4">
-            <img
-              class="md:mb-4"
-              src="assets/images/donkerblauw-web.jpg"
-              alt="Project 3"
-              width="150"
-            />
-            <p class="max-w-2xl">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Fugiat
-              harum laboriosam, ut, sit aspernatur asperiores sed enim ratione
-              nam dolore adipisci modi dicta quos minus deserunt dignissimos.
-              Natus ut illum beatae autem nihil. Quia, quae commodi. Ducimus
-              quas vel illum debitis, esse repudiandae alias iusto, mollitia
-              illo consectetur placeat consequuntur.
-            </p>
-          </li>
-          <li class="flex gap-4 md:block p-4">
-            <img
-              class="md:mb-4"
-              src="assets/images/blauwweb.jpg"
-              alt="Project 4"
-              width="150"
-            />
-            <p class="max-w-2xl">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Fugiat
-              harum laboriosam, ut, sit aspernatur asperiores sed enim ratione
-              nam dolore adipisci modi dicta quos minus deserunt dignissimos.
-              Natus ut illum beatae autem nihil. Quia, quae commodi. Ducimus
-              quas vel illum debitis, esse repudiandae alias iusto, mollitia
-              illo consectetur placeat consequuntur.
-            </p>
-          </li>
-        </ul>
+        <p id="melding" role="status" class="mt-4 text-gray-700">
+          Even geduld…
+        </p>
+        <div id="lijst" class="grid grid-cols-1 md:grid-cols-2 gap-4 m-2"></div>
       </main>
+
+      <template id="sjabloon">
+        <article class="rounded-lg border border-gray-300 p-4 text-center">
+          <img
+            data-veld="afbeelding"
+            src=""
+            alt=""
+            class="mx-auto h-32 w-full rounded-lg object-cover"
+          />
+          <h2 class="mt-3 font-bold" data-veld="titel"></h2>
+          <p class="text-gray-700" data-veld="samenvatting"></p>
+          <a
+            data-veld="link"
+            href="#"
+            class="mt-2 inline-block text-blue-700 underline"
+          ></a>
+        </article>
+      </template>
+
       <aside class="border m-4 p-2">
         <img
           class="mx-auto mb-4 rounded-full"
