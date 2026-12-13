@@ -1,9 +1,9 @@
 {
   "projecten": [
     {
-      "titel": "Project 1",
-      "samenvatting": "De nieuwste projecten komen weldra online.",
-      "afbeelding": "assets/images/placeholder.png",
+      "titel": "Portfolio website",
+      "samenvatting": "Ontwikkeling van mijn eigen portfolio met HTML, Tailwind CSS, JavaScript en JSON.",
+      "afbeelding": "assets/images/htmlweb.jpg",
       "alt": "Afbeelding van project 1",
       "link": "projecten/project-1.html"
     },

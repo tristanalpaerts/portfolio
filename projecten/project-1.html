@@ -8,11 +8,35 @@
       name="description"
       content="Portfolio van Tristan Alpaerts, student systeem- en netwerkbeheer aan AP Hogeschool. Bekijk mijn projecten en neem contact op."
     />
+    <link
+      rel="canonical"
+      href="https://tristan-alpaerts.netlify.app/projecten/project-1"
+    />
+    <link
+      rel="icon"
+      href="../assets/images/favicon-96x96.png"
+      sizes="32x32"
+      type="image/png"
+    />
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png" />
+    <meta
+      name="theme-color"
+      content="#d6e4ee"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0c2340"
+      media="(prefers-color-scheme: dark)"
+    />
     <link rel="stylesheet" href="../css/tailwind.css" />
     <link rel="stylesheet" href="../css/style.css" />
+    <script defer src="../js/portfolio.js"></script>
+    <script defer src="../js/script.js"></script>
   </head>
-  <body class="flex flex-col min-h-screen">
-    <header class="p-2 flex justify-between items-center">
+  <body class="max-w-6xl mx-auto px-4 min-h-screen flex flex-col min-h-screen">
+    <header class="p-2 flex justify-between items-center rounded-b-lg">
       <img
         class="ml-4"
         src="../assets/images/logodeelopdracht.png"
@@ -21,118 +45,242 @@
       />
       <nav class="mr-4">
         <ul class="flex flex-wrap justify-between gap-6">
-          <li><a href="../index.html">Home</a></li>
-          <li><a href="../portfolio.html">Portfolio</a></li>
-          <li><a href="../contact.html">Contact</a></li>
+          <li>
+            <a
+              class="hover:text-gray-400"
+              href="../index.html"
+              aria-current="page"
+              >Home</a
+            >
+          </li>
+          <li class="relative group">
+            <a
+              href="../portfolio.html"
+              class="hover:text-gray-400 inline-flex items-center gap-1"
+              >Portfolio</a
+            >
+
+            <ul
+              id="project-dropdown"
+              class="absolute left-0 top-full hidden group-hover:block group-focus-within:block min-w-48 bg-white shadow-lg rounded-lg border border-gray-200 py-2 z-50"
+            >
+              <!-- Projecten worden hier automatisch toegevoegd -->
+            </ul>
+          </li>
+          <li>
+            <a class="hover:text-gray-400" href="../contact.html">Contact</a>
+          </li>
         </ul>
       </nav>
     </header>
-    <main class="border rounded-lg m-4 p-4">
-      <div class="md:grid grid-cols-2">
-        <img
-          class="m-4 2xl:row-span-3"
-          src="../assets/images/designscherm.jpg"
-          alt="project foto"
-          width="500"
-        />
+    <div>
+      <main class="m-4 p-4 border-b-3 border-(donkerblauw)">
         <div>
-          <h1 class="col-span-2 text-4xl font-bold mb-4">project-1</h1>
-          <p class="max-w-2xl mb-4">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Unde
-            aliquam, animi, rerum iure consequuntur officia tempora obcaecati ex
-            esse perspiciatis quidem quo aperiam delectus temporibus explicabo.
-            Laboriosam soluta ad tenetur.
-          </p>
+          <section
+            class="bg-[url(../assets/images/htmlweb.jpg)] bg-contain bg-center bg-gray-600 bg-blend-multiply px-6 py-16 text-center mb-4"
+          >
+            <h1 class="mb-2 text-3xl font-bold text-white">
+              Ontwikkeling van mijn persoonlijke portfolio
+            </h1>
+            <p class="text-lg text-white">
+              Een persoonlijke website ontwikkeld met HTML, Tailwind CSS,
+              JavaScript en JSON.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-2xl font-bold mb-3">Situering</h2>
+
+            <p class="leading-relaxed">
+              Voor mijn opleiding Systeem- en Netwerkbeheer aan AP Hogeschool
+              ontwikkel ik een persoonlijke portfolio website. Het doel van deze
+              website is om mezelf voor te stellen, mijn vaardigheden en
+              interesses te tonen en mijn uitgevoerde projecten op een
+              overzichtelijke manier te presenteren.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-2xl font-bold mb-3">Doelstelling</h2>
+
+            <p class="leading-relaxed">
+              Ik wil een gebruiksvriendelijke en overzichtelijke website
+              ontwikkelen die mijn persoonlijke stijl weerspiegelt. Daarnaast
+              wil ik mijn kennis van webontwikkeling toepassen en verder
+              uitbreiden.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-2xl font-bold mb-3">Gebruikte technologieën</h2>
+
+            <ul class="list-disc list-inside space-y-2 leading-relaxed">
+              <li>
+                <strong>HTML:</strong> voor de structuur en inhoud van de
+                website.
+              </li>
+              <li>
+                <strong>Tailwind CSS:</strong> voor de vormgeving en lay-out.
+              </li>
+              <li>
+                <strong>JavaScript:</strong> voor interactieve functionaliteiten
+                en het dynamisch laden van gegevens.
+              </li>
+              <li>
+                <strong>JSON:</strong> voor het bewaren en beheren van
+                projectinformatie.
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="text-2xl font-bold mb-3">Uitvoering</h2>
+
+            <p class="leading-relaxed mb-3">
+              Ik begon met het bepalen van de structuur en vormgeving van mijn
+              website. Daarbij koos ik voor een combinatie van donkerblauw en
+              lichtblauw als vaste huisstijl.
+            </p>
+
+            <p class="leading-relaxed mb-3">
+              Vervolgens bouwde ik de verschillende pagina's op met HTML en
+              Tailwind CSS. Met JavaScript zorg ik ervoor dat projectinformatie
+              vanuit een JSON-bestand kan worden ingeladen. Hierdoor kunnen
+              projecten dynamisch worden weergegeven zonder dat ik iedere
+              projectkaart afzonderlijk in HTML moet schrijven.
+            </p>
+
+            <p class="leading-relaxed">
+              Ik besteed daarnaast aandacht aan toegankelijkheid, navigatie en
+              een consistente vormgeving op de verschillende pagina's.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-2xl font-bold mb-3">Resultaat</h2>
+
+            <p class="leading-relaxed">
+              Het resultaat is een persoonlijke website waarop bezoekers
+              informatie kunnen vinden over mezelf, mijn interesses,
+              vaardigheden en projecten. De website vormt een centrale plaats om
+              mijn ontwikkeling en opgedane kennis te presenteren.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-2xl font-bold mb-3">Reflectie</h2>
+
+            <p class="leading-relaxed">
+              Tijdens dit project kan ik mijn kennis van HTML, CSS, JavaScript
+              en JSON in de praktijk toepassen. Ik leer hoe verschillende
+              technologieën samenwerken bij het ontwikkelen van een website. Ook
+              krijg ik meer inzicht in het belang van gebruiksvriendelijkheid,
+              toegankelijkheid en een duidelijke websitestructuur.
+            </p>
+          </section>
         </div>
-        <p class="max-w-2xl mb-4">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Temporibus
-          eveniet ut dolorem explicabo saepe deleniti optio officia, corrupti,
-          nobis tempora fuga perferendis. Voluptates adipisci laborum molestiae
-          quidem ratione quia! Maiores.
+        <section aria-labelledby="slideshow-titel" class="mt-6">
+          <h2 id="slideshow-titel" class="text-xl font-bold">
+            Zo ziet dit eruit
+          </h2>
+          <div
+            tabindex="0"
+            role="region"
+            aria-label="Schermafbeeldingen van project"
+            class="mt-4 flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-lg border border-gray-300 motion-reduce:scroll-auto focus-visible:outline-2 focusvisible:outline-offset-2 focus-visible:outline-blue-700"
+          >
+            <figure id="dia-1" class="w-full shrink-0 snap-center">
+              <img
+                src="../assets/images/placeholder.png"
+                alt=""
+                width="1200"
+                height="675"
+                class="aspect-video w-full object-cover"
+              />
+              <figcaption class="p-3 text-sm text-gray-700">
+                Dia 1 van 3:
+              </figcaption>
+            </figure>
+            <figure id="dia-2" class="w-full shrink-0 snap-center">
+              <img
+                src="../assets/images/placeholder.png"
+                alt=""
+                loading="lazy"
+                width="1200"
+                height="675"
+                class="aspect-video w-full object-cover"
+              />
+              <figcaption class="p-3 text-sm text-gray-700">
+                Dia 2 van 3:
+              </figcaption>
+            </figure>
+            <figure id="dia-3" class="w-full shrink-0 snap-center">
+              <img
+                src="../assets/images/placeholder.png"
+                alt=""
+                loading="lazy"
+                width="1200"
+                height="675"
+                class="aspect-video w-full object-cover"
+              />
+              <figcaption class="p-3 text-sm text-gray-700">
+                Dia 3 van 3:
+              </figcaption>
+            </figure>
+          </div>
+          <nav
+            aria-label="Kies een afbeelding"
+            class="mt-3 flex justify-center gap-2"
+          >
+            <a
+              href="#dia-1"
+              class="flex size-10 items-center justify-center roundedfull bg-gray-200 text-gray-900 hover:bg-gray-300 focus-visible:outline-2 focusvisible:outline-offset-2 focus-visible:outline-blue-700"
+              ><span class="sr-only">Dia </span>1</a
+            >
+            <a
+              href="#dia-2"
+              class="flex size-10 items-center justify-center roundedfull bg-gray-200 text-gray-900 hover:bg-gray-300 focus-visible:outline-2 focusvisible:outline-offset-2 focus-visible:outline-blue-700"
+              ><span class="sr-only">Dia </span>2</a
+            >
+            <a
+              href="#dia-3"
+              class="flex size-10 items-center justify-center roundedfull bg-gray-200 text-gray-900 hover:bg-gray-300 focus-visible:outline-2 focusvisible:outline-offset-2 focus-visible:outline-blue-700"
+              ><span class="sr-only">Dia </span>3</a
+            >
+          </nav>
+        </section>
+      </main>
+      <aside class="m-4 p-4">
+        <h2 class="text-4xl font-bold text-center m-2">Projecten</h2>
+        <p id="melding" role="status" class="mt-4 text-gray-700">
+          Even geduld…
         </p>
-        <ul>
-          <li class="max-w-2xl m-4 list-disc">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Minus
-            eveniet modi ipsam placeat nemo officiis ex et similique eligendi?
-            Ducimus quam itaque ad sapiente adipisci dolorem dolor eveniet amet
-            tempora?
-          </li>
-          <li class="max-w-2xl m-4 list-disc">
-            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Laborum
-            voluptatem neque iusto esse, sequi quo sapiente. Atque cum iste,
-            dolores pariatur, qui numquam minima esse quisquam explicabo,
-            mollitia officiis quam.
-          </li>
-        </ul>
-      </div>
-      <div class="flex flex-wrap gap-4 justify-evenly">
-        <img
-          src="../assets/images/blauwweb.jpg"
-          alt="detailfoto 1"
-          width="300"
-        />
-        <img
-          src="../assets/images/designscherm.jpg"
-          alt="../detailfoto 2"
-          width="300"
-        />
-        <img
-          src="../assets/images/donkerblauw-web.jpg"
-          alt="detailfoto 3"
-          width="300"
-        />
-      </div>
-    </main>
-    <aside class="border rounded-lg m-4 p-4">
-      <h2 class="text-center text-2xl font-bold p-2 mb-4">
-        Gerelateerde projecten
-      </h2>
-      <ul>
-        <li class="flex gap-4 mb-4">
+        <div id="lijst" class="grid grid-cols-1 md:grid-cols-2 gap-4 m-2"></div>
+      </aside>
+
+      <template id="sjabloon">
+        <article class="rounded-lg border border-gray-300 p-4 text-center">
           <img
-            src="../assets/images/blauwweb.jpg"
-            alt="Gerelateerd project 1"
-            width="100"
+            data-veld="afbeelding"
+            src=""
+            alt=""
+            class="mx-auto h-32 w-full rounded-lg object-cover"
           />
-          <p class="max-w-2xl">
-            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Possimus
-            iure similique nisi? Magni placeat commodi porro repudiandae vero
-            cupiditate ipsa. Provident quo ut eius suscipit quaerat similique
-            unde? Unde, itaque!
-          </p>
-        </li>
-        <li class="flex gap-4 mb-4">
-          <img
-            src="../assets/images/blauwweb.jpg"
-            alt="Gerelateerd project 2"
-            width="100"
-          />
-          <p class="max-w-2xl">
-            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ab
-            mollitia, quasi laborum optio dolore eius blanditiis omnis dolor
-            modi sint suscipit eum nisi quidem animi? Veritatis error molestias
-            officiis repellat.
-          </p>
-        </li>
-        <li class="flex gap-4">
-          <img
-            src="../assets/images/blauwweb.jpg"
-            alt="Gerelateerd project 3"
-            width="100"
-          />
-          <p class="max-w-2xl">
-            Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quos ut a
-            porro? Nam debitis quis, quaerat nulla iure repellat, nostrum odio
-            obcaecati corrupti necessitatibus enim deserunt! Corporis doloribus
-            illum praesentium?
-          </p>
-        </li>
-      </ul>
-    </aside>
-    <footer class="flex justify-evenly items-center mt-auto p-2">
-      <p>© 2026 Tristan Alpaerts - portfolio</p>
-      <a href="../contact.html">Contact</a>
-      <p>datum</p>
+          <h2 class="mt-3 font-bold" data-veld="titel"></h2>
+          <p class="text-gray-700" data-veld="samenvatting"></p>
+          <a
+            data-veld="link"
+            href="#"
+            class="mt-2 inline-block text-blue-700 no-underline inline-block donkerblauw px-5 py-2.5 rounded-lg font-semibold"
+          ></a>
+        </article>
+      </template>
+    </div>
+    <footer class="flex justify-evenly items-center mt-auto p-2 rounded-t-lg">
+      <p>
+        <small>&copy; <span data-jaar>2026</span> Tristan Alpaerts</small>
+      </p>
+      <a href="contact.html">Contact</a>
     </footer>
   </body>
 </html>

@@ -8,13 +8,35 @@
       name="description"
       content="Portfolio van Tristan Alpaerts, student systeem- en netwerkbeheer aan AP Hogeschool. Bekijk mijn projecten en neem contact op."
     />
+    <link
+      rel="canonical"
+      href="https://tristan-alpaerts.netlify.app/portfolio"
+    />
+    <link
+      rel="icon"
+      href="assets/images/favicon-96x96.png"
+      sizes="32x32"
+      type="image/png"
+    />
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
+    <meta
+      name="theme-color"
+      content="#d6e4ee"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0c2340"
+      media="(prefers-color-scheme: dark)"
+    />
     <link rel="stylesheet" href="css/tailwind.css" />
     <link rel="stylesheet" href="css/style.css" />
-    <script defer src="js/menu.js"></script>
     <script defer src="js/portfolio.js"></script>
+    <script defer src="js/script.js"></script>
   </head>
-  <body class="flex flex-col min-h-screen">
-    <header class="p-2 flex justify-between items-center">
+  <body class="max-w-6xl mx-auto px-4 min-h-screen flex flex-col min-h-screen">
+    <header class="p-2 flex justify-between items-center rounded-b-lg">
       <img
         class="ml-4"
         src="assets/images/logodeelopdracht.png"
@@ -23,15 +45,35 @@
       />
       <nav class="mr-4">
         <ul class="flex flex-wrap justify-between gap-6">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="portfolio.html" aria-current="page">Portfolio</a></li>
-          <!-- hier moet nog een dropdown tabel voor de projecten -->
-          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <a class="hover:text-gray-400" href="index.html" aria-current="page"
+              >Home</a
+            >
+          </li>
+          <li class="relative group">
+            <a
+              href="portfolio.html"
+              class="hover:text-gray-400 inline-flex items-center gap-1"
+              >Portfolio</a
+            >
+
+            <ul
+              id="project-dropdown"
+              class="absolute left-0 top-full hidden group-hover:block group-focus-within:block min-w-48 bg-white shadow-lg rounded-lg border border-gray-200 py-2 z-50"
+            >
+              <!-- Projecten worden hier automatisch toegevoegd -->
+            </ul>
+          </li>
+          <li>
+            <a class="hover:text-gray-400" href="contact.html">Contact</a>
+          </li>
         </ul>
       </nav>
     </header>
-    <div class="grid 2xl:grid-cols-3">
-      <main class="border rounded-lg m-4 p-2 2xl:col-span-2">
+    <div
+      class="grid 2xl:grid-cols-3 2xl:divide-x-3 max-2xl:divide-y-3 divide-solid border-(donkerblauw) gap-4"
+    >
+      <main class="m-4 p-2 2xl:col-span-2">
         <h1 class="text-4xl font-bold text-center m-2">Projecten</h1>
         <p id="melding" role="status" class="mt-4 text-gray-700">
           Even geduld…
@@ -52,12 +94,12 @@
           <a
             data-veld="link"
             href="#"
-            class="mt-2 inline-block text-blue-700 underline"
+            class="mt-2 inline-block text-blue-700 no-underline inline-block donkerblauw px-5 py-2.5 rounded-lg font-semibold"
           ></a>
         </article>
       </template>
 
-      <aside class="border rounded-lg m-4 p-2">
+      <aside class="m-4 p-2">
         <img
           class="mx-auto mb-4 rounded-full"
           src="assets/images/profesionele-foto.jpg"
@@ -65,18 +107,38 @@
           width="100"
           height="100"
         />
-        <p class="mb-4 max-w-2xl">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur
-          quibusdam voluptatum atque debitis esse quas id voluptatibus, enim
-          perferendis. Neque, assumenda fuga sapiente magnam libero nesciunt.
-          Rerum tenetur molestiae ex.
+        <h2 class="text-2xl font-bold mb-4">Over mij</h2>
+
+        <p class="mb-4 max-w-2xl leading-relaxed">
+          Ik ben Tristan, een <strong>rustige en leergierige</strong> persoon
+          die graag nieuwe dingen ontdekt. Ik ben
+          <strong>praktisch ingesteld</strong> en werk zowel graag zelfstandig
+          als samen met anderen.
         </p>
-        <h2 class="border-t text-center text-2xl font-bold p-2 mb-4">
-          Volg mij
+
+        <h3 class="text-lg font-semibold mt-6 mb-2">Buiten mijn studies</h3>
+
+        <p class="mb-4 max-w-2xl leading-relaxed">
+          In mijn vrije tijd houd ik me bezig met <strong>gamen</strong> en
+          <strong>volleybal</strong>. Beide hobby's spreken me aan door de
+          combinatie van <strong>strategie, samenwerking en teamwork</strong>.
+        </p>
+
+        <h3 class="text-lg font-bold mt-6 mb-2">Enkele eigenschappen</h3>
+
+        <ul class="list-disc list-inside leading-relaxed space-y-1">
+          <li><strong>Leergierig</strong></li>
+          <li><strong>Geduldig</strong></li>
+          <li><strong>Behulpzaam</strong></li>
+          <li><strong>Praktisch ingesteld</strong></li>
+        </ul>
+
+        <h2 class="border-t text-center text-2xl font-bold p-2 my-2">
+          Mijn netwerk
         </h2>
         <div class="flex flex-wrap justify-evenly items-center gap-4 h-60">
-          <a href="https://www.linkedin.com/in/tristan-alpaerts-8446553b3/"
-            ><svg
+          <a href="https://www.linkedin.com/in/tristan-alpaerts-8446553b3/">
+            <svg
               xmlns="http://www.w3.org/2000/svg"
               width="100"
               height="100"
@@ -86,8 +148,9 @@
               <path
                 fill="#0c2340"
                 d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z"
-              /></svg
-          ></a>
+              />
+            </svg>
+          </a>
           <a href="https://github.com/tristanalpaerts"
             ><svg
               xmlns="http://www.w3.org/2000/svg"
@@ -105,10 +168,11 @@
         </div>
       </aside>
     </div>
-    <footer class="flex justify-evenly items-center mt-auto p-2">
-      <p>© 2026 Tristan Alpaerts - portfolio</p>
+    <footer class="flex justify-evenly items-center mt-auto p-2 rounded-t-lg">
+      <p>
+        <small>&copy; <span data-jaar>2026</span> Tristan Alpaerts</small>
+      </p>
       <a href="contact.html">Contact</a>
-      <p>datum</p>
     </footer>
   </body>
 </html>

@@ -8,9 +8,29 @@
       name="description"
       content="Contactpagina van Tristan Alpaerts, student systeem- en netwerkbeheer aan AP Hogeschool. Bekijk mijn projecten en neem contact op."
     />
+    <link rel="canonical" href="https://tristan-alpaerts.netlify.app/contact" />
+    <link
+      rel="icon"
+      href="assets/images/favicon-96x96.png"
+      sizes="32x32"
+      type="image/png"
+    />
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
+    <meta
+      name="theme-color"
+      content="#d6e4ee"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0c2340"
+      media="(prefers-color-scheme: dark)"
+    />
     <link rel="stylesheet" href="css/tailwind.css" />
     <link rel="stylesheet" href="css/style.css" />
-    <script defer src="js/menu.js"></script>
+    <script defer src="js/portfolio.js"></script>
+    <script defer src="js/script.js"></script>
     <link
       rel="stylesheet"
       href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -25,8 +45,8 @@
     ></script>
     <script defer src="js/contact-kaart.js"></script>
   </head>
-  <body class="flex flex-col min-h-screen">
-    <header class="p-2 flex justify-between items-center">
+  <body class="max-w-6xl mx-auto px-4 min-h-screen flex flex-col min-h-screen">
+    <header class="p-2 flex justify-between items-center rounded-b-lg">
       <img
         class="ml-4"
         src="assets/images/logodeelopdracht.png"
@@ -35,15 +55,38 @@
       />
       <nav class="mr-4">
         <ul class="flex flex-wrap justify-between gap-6">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="portfolio.html">Portfolio</a></li> <!-- hier moet nog een dropdown tabel voor de projecten -->
-          <li><a href="contact.html" aria-current="page">Contact</a></li>
+          <li>
+            <a class="hover:text-gray-400" href="index.html" aria-current="page"
+              >Home</a
+            >
+          </li>
+          <li class="relative group">
+            <a
+              href="portfolio.html"
+              class="hover:text-gray-400 inline-flex items-center gap-1"
+              >Portfolio</a
+            >
+
+            <ul
+              id="project-dropdown"
+              class="absolute left-0 top-full hidden group-hover:block group-focus-within:block min-w-48 bg-white shadow-lg rounded-lg border border-gray-200 py-2 z-50"
+            >
+              <!-- Projecten worden hier automatisch toegevoegd -->
+            </ul>
+          </li>
+          <li>
+            <a class="hover:text-gray-400" href="contact.html">Contact</a>
+          </li>
         </ul>
       </nav>
     </header>
-    <div class="grid 2xl:grid-cols-3">
-      <main class="grid border rounded-lg m-4 p-2 2xl:col-span-2">
-        <h1 class="text-4xl font-bold mb-4 text-center">Contact</h1>
+    <div
+      class="grid 2xl:grid-cols-3 2xl:divide-x-3 max-2xl:divide-y-3 divide-solid border-(donkerblauw) gap-4"
+    >
+      <main class="grid m-4 p-2 max-2xl:pb-6 2xl:pr-10 2xl:col-span-2">
+        <h1 class="text-4xl font-bold mb-4 text-center">
+          Contact - Tristan Alpaerts
+        </h1>
         <p class="mt-4 rounded-lg bg-white p-4 text-blue-900">
           Ik antwoord binnen twee werkdagen.
         </p>
@@ -75,41 +118,34 @@
               class="peer mt-1 w-full rounded-lg border border-gray-400 bg-white px-3 py-2 user-invalid:border-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
             />
           </div>
+          <div>
+            <label for="bericht" class="block font-medium"
+              >bericht
+              <span class="text-red700" aria-hidden="true">*</span></label
+            >
+            <textarea
+              id="bericht"
+              name="bericht"
+              rows="5"
+              required
+              class="mt-1 w-full rounded-lg border border-gray-400 bg-white px-3 py2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+            ></textarea>
+          </div>
+
           <button
             type="submit"
-            class="rounded-lg donkerblauw px-5 py-2 font-semibold hover:bgblue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue700"
+            class="rounded-lg donkerblauw px-5 py-2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue700"
           >
             Verstuur
           </button>
         </form>
       </main>
-      <aside class="border rounded-lg m-4 p-2">
+      <aside class="m-2 p-2">
         <div>
           <h2 class="text-center text-2xl font-bold p-2 mb-4">
             Contactgegevens
           </h2>
           <ul>
-            <li class="flex gap-4 mb-4">
-              <svg
-                class="size-6"
-                xmlns="http://www.w3.org/2000/svg"
-                width="40"
-                height="40"
-                viewBox="0 0 24 24"
-              >
-                <title>mail</title>
-                <path
-                  fill="currentColor"
-                  d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h16q.825 0 1.413.588T22 6v12q0 .825-.587 1.413T20 20zm8-7l8-5V6l-8 5l-8-5v2z"
-                />
-              </svg>
-              <p class="max-w-2xl">tristanalpaerts@gmail.com</p>
-            </li>
-            <li class="flex gap-4 mb-4">
-              <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16"><title>telephone-fill</title><path fill="currentColor" fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42a18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/></svg>
-              </svg>
-              <p class="max-w-2xl">+32 482 45 56 42</p>
-            </li>
             <li class="flex gap-4 mb-4">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -123,48 +159,48 @@
                   d="M10.115 21.811c.606.5 1.238.957 1.885 1.403a27 27 0 0 0 1.885-1.403a28 28 0 0 0 2.853-2.699C18.782 16.877 21 13.637 21 10a9 9 0 1 0-18 0c0 3.637 2.218 6.876 4.262 9.112a28 28 0 0 0 2.853 2.7M12 13.25a3.25 3.25 0 1 1 0-6.5a3.25 3.25 0 0 1 0 6.5"
                 />
               </svg>
-              <p class="max-w-2xl">
-                België, Antwerpen, Kontich
-              </p>
+              <p class="max-w-2xl">België, Antwerpen, Kontich</p>
             </li>
             <li class="flex">
-              <a href="https://www.linkedin.com/in/tristan-alpaerts-8446553b3/"
-              ><svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="100"
-                height="100"
-                viewBox="0 0 24 24"
-              >
-                <title>linkedin</title>
-                <path
-                  fill="#0c2340"
-                  d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z"
-                /></svg
-            ></a>
-            <a href="https://github.com/tristanalpaerts"
-              ><svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="100"
-                height="100"
-                viewBox="0 0 24 24"
-              >
-                <title>github</title>
-                <path
-                  fill="currentColor"
-                  d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"
-                />
-              </svg>
-            </a>
+              <a href="https://www.linkedin.com/in/tristan-alpaerts-8446553b3/">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="100"
+                  height="100"
+                  viewBox="0 0 24 24"
+                >
+                  <title>linkedin</title>
+                  <path
+                    fill="#0c2340"
+                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z"
+                  />
+                </svg>
+              </a>
+              <a href="https://github.com/tristanalpaerts">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="100"
+                  height="100"
+                  viewBox="0 0 24 24"
+                >
+                  <title>github</title>
+                  <path
+                    fill="currentColor"
+                    d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"
+                  />
+                </svg>
+              </a>
             </li>
           </ul>
           <div id="kaart" class="relative z-0 mt-4 h-100 rounded-lg"></div>
         </div>
       </aside>
     </div>
-    <footer class="flex justify-evenly items-center mt-auto p-2">
-      <p>© 2026 Tristan Alpaerts - portfolio</p>
+    <footer class="flex justify-evenly items-center mt-auto p-2 rounded-t-lg">
+      <p>
+        <small>&copy; <span data-jaar>2026</span> Tristan Alpaerts</small>
+      </p>
       <a href="contact.html">Contact</a>
-      <p>datum</p>
     </footer>
   </body>
 </html>
